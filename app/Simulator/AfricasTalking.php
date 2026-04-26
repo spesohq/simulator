@@ -2,8 +2,6 @@
 
 namespace App\Simulator;
 
-use Illuminate\Support\Str;
-
 class AfricasTalking implements Aggregator
 {
     public static function formRequest(

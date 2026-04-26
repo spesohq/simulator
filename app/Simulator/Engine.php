@@ -5,7 +5,6 @@ namespace App\Simulator;
 use App\Simulator\NoAggregator;
 use App\Simulator\UnknownMethod;
 use Illuminate\Support\Facades\Http;
-use Exception;
 
 class Engine
 {
@@ -40,7 +39,7 @@ class Engine
         }
 
         if ($method == 'post') {
-            $response = Http::post(
+            $response = Http::asForm()->post(
                 $url,
                 $aggregator::formRequest(
                     $sessionId,
@@ -50,20 +49,17 @@ class Engine
                     $sequence
                 )
             );
-
         }
 
         if ($response === null) {
             throw UnknownMethod::create();
         }
 
-        $parsed = $response;
-
-        if (is_array($response)) {
-            $parsed = $response->json();
-        }
-
-        return $aggregator::intepretResponse($response->json());
+        return $aggregator::intepretResponse(
+            $aggregatorName === 'africastalking'
+                ? $response->body()
+                : $response->json()
+        );
     }
 
     protected static function getAggregator($aggregatorName)
