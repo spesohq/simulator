@@ -24,6 +24,11 @@
 
         <link rel="icon" type="image/x-icon" href="{{ asset('img/favicon.png') }}">
 
+        <!-- Alpine only hides x-show elements once it boots, so anything it owns is
+             painted in its "shown" state first. Cloaking keeps the form from flashing
+             open dropdowns and every icon at once on load. -->
+        <style>[x-cloak] { display: none !important; }</style>
+
         @yield('extra-head')
     </head>
     <body>
@@ -76,19 +81,19 @@
 
                                 <!-- Mobile Navigation Links -->
                                 <nav class="flex flex-col space-y-2 px-6 py-8">
-                                    <a href="{{ route('home') }}" class="block py-3 px-4 text-white text-lg font-semibold rounded-md transition {{ request()->routeIs('home') ? 'bg-purple-700' : 'hover:bg-purple-800' }}">
-                                        Simulator
+                                    <a href="{{ route('home') }}" class="block py-3 px-4 text-white text-lg font-semibold transition {{ request()->routeIs('home') ? '' : 'hover:bg-purple-800' }}">
+                                        <span class="{{ request()->routeIs('home') ? 'border-b-2 border-white pb-1' : '' }}">Simulator</span>
                                     </a>
-                                    <a href="{{ route('how-it-works') }}" class="block py-3 px-4 text-white text-lg font-semibold rounded-md transition {{ request()->routeIs('how-it-works') ? 'bg-purple-700' : 'hover:bg-purple-800' }}">
-                                        How It Works
+                                    <a href="{{ route('how-it-works') }}" class="block py-3 px-4 text-white text-lg font-semibold transition {{ request()->routeIs('how-it-works') ? '' : 'hover:bg-purple-800' }}">
+                                        <span class="{{ request()->routeIs('how-it-works') ? 'border-b-2 border-white pb-1' : '' }}">How It Works</span>
                                     </a>
-                                    <a href="{{ config('app.url') }}?url=https://birthreg.speso.co/ussd&method=post&network=mtn&phone=0544909090&aggregator=nalo&ussd=*920*28#" class="block py-3 px-4 text-white text-lg font-semibold rounded-md transition hover:bg-purple-800" title="Try it out">
+                                    <a href="{{ config('app.url') }}?url=https://birthreg.speso.co/ussd&method=post&network=mtn&phone=0544909090&aggregator=nalo&ussd=*920*28#" class="block py-3 px-4 text-white text-lg font-semibold transition hover:bg-purple-800" title="Try it out">
                                         Try it out
                                     </a>
-                                    <a href="{{ route('faq') }}" class="block py-3 px-4 text-white text-lg font-semibold rounded-md transition {{ request()->routeIs('faq') ? 'bg-purple-700' : 'hover:bg-purple-800' }}">
-                                        FAQ
+                                    <a href="{{ route('faq') }}" class="block py-3 px-4 text-white text-lg font-semibold transition {{ request()->routeIs('faq') ? '' : 'hover:bg-purple-800' }}">
+                                        <span class="{{ request()->routeIs('faq') ? 'border-b-2 border-white pb-1' : '' }}">FAQ</span>
                                     </a>
-                                    <a href="https://github.com/spesohq/simulator" target="_blank" class="block py-3 px-4 text-white text-lg font-semibold rounded-md transition hover:bg-purple-800 inline-flex items-center" aria-label="Open Documentation (GitHub)">
+                                    <a href="https://github.com/spesohq/simulator" target="_blank" class="block py-3 px-4 text-white text-lg font-semibold transition hover:bg-purple-800 inline-flex items-center" aria-label="Open Documentation (GitHub)">
                                         <span>Documentation</span>
                                         <svg xmlns="http://www.w3.org/2000/svg" class="w-4 h-4 ml-2" viewBox="0 0 24 24" fill="none" stroke="#ffffff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
                                             <path d="M18 13v6a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"></path>

@@ -9,6 +9,7 @@ It currently supports the following aggregators and can be easily extended to ot
 - Nalo
 - Arkesel
 - AfricasTalking
+- Speso
 
 This tool contributes to the **Digital Public Goods Alliance (DPGA)** ecosystem by enabling inclusive, low-cost, and scalable development of services that reach underserved communities where **USSD remains the most widely accessible channel**.  
 

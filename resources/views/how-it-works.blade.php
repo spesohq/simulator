@@ -24,9 +24,9 @@
             <ul class="list-disc list-inside text-gray-700 space-y-2 ml-4">
                 <li><strong>Host URL:</strong> The full URL of your USSD endpoint (e.g., https://api.example.com/ussd)</li>
                 <li><strong>Method:</strong> Choose between GET or POST request methods</li>
-                <li><strong>Network Operator:</strong> Select the telecom network (AT, Glo, MTN, or Telecel)</li>
+                <li><strong>Network Operator:</strong> Select the telecom network (AT, MTN, or Telecel)</li>
                 <li><strong>Phone Number:</strong> Enter a valid 10-digit phone number starting with 0</li>
-                <li><strong>Aggregator:</strong> Choose your USSD aggregator (Korba, Nsano, Nalo, Arkesel, or Africa's Talking)</li>
+                <li><strong>Aggregator:</strong> Choose your USSD aggregator (Korba, Nsano, Nalo, Arkesel, Africa's Talking, or Speso)</li>
             </ul>
         </div>
 

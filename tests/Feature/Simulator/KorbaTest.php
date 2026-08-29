@@ -15,7 +15,7 @@ class KorbaTest extends TestCase
     {
         return [
             ['airteltigo', '06'],
-            ['glo', '00'],
+            ['unknown', '00'],
             ['mtn', '01'],
             ['vodafone', '02'],
         ];

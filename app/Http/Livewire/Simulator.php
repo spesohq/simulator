@@ -102,7 +102,7 @@ class Simulator extends Component
         if (
             ! in_array(
                 $this->network,
-                ['at', 'glo', 'mtn', 'telecel']
+                ['at', 'mtn', 'telecel']
             )
         ) {
             return true;
@@ -118,7 +118,7 @@ class Simulator extends Component
         if (
             ! in_array(
                 $this->aggregator,
-                ['korba', 'nsano', 'nalo', 'arkesel', 'africastalking']
+                ['korba', 'nsano', 'nalo', 'arkesel', 'africastalking', 'speso']
             )
         ) {
             return true;

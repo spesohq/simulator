@@ -22,7 +22,7 @@
                     <svg x-show="openItem !== 1" class="w-6 h-6 text-purple-800 flex-shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 14l-7 7m0 0l-7-7m7 7V3"></path></svg>
                     <svg x-show="openItem === 1" class="w-6 h-6 text-purple-800 flex-shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 10l7-7m0 0l7 7m-7-7v18"></path></svg>
                 </button>
-                <div x-show="openItem === 1" x-transition class="px-6 pb-6 border-t border-gray-200">
+                <div x-show="openItem === 1" x-transition class="px-6 pt-6 pb-6 border-t border-gray-200">
                     <p class="text-gray-700">
                         Each USSD interaction starts with a unique session ID. The simulator generates this automatically, allowing your endpoint to track multi-step USSD flows. A session ID helps maintain context across multiple USSD requests within a single conversation.
                     </p>
@@ -36,7 +36,7 @@
                     <svg x-show="openItem !== 2" class="w-6 h-6 text-purple-800 flex-shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 14l-7 7m0 0l-7-7m7 7V3"></path></svg>
                     <svg x-show="openItem === 2" class="w-6 h-6 text-purple-800 flex-shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 10l7-7m0 0l7 7m-7-7v18"></path></svg>
                 </button>
-                <div x-show="openItem === 2" x-transition class="px-6 pb-6 border-t border-gray-200">
+                <div x-show="openItem === 2" x-transition class="px-6 pt-6 pb-6 border-t border-gray-200">
                     <p class="text-gray-700 mb-4">
                         Yes! You can test locally using a tunneling tool like ngrok. Here's how:
                     </p>
@@ -56,7 +56,7 @@
                     <svg x-show="openItem !== 3" class="w-6 h-6 text-purple-800 flex-shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 14l-7 7m0 0l-7-7m7 7V3"></path></svg>
                     <svg x-show="openItem === 3" class="w-6 h-6 text-purple-800 flex-shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 10l7-7m0 0l7 7m-7-7v18"></path></svg>
                 </button>
-                <div x-show="openItem === 3" x-transition class="px-6 pb-6 border-t border-gray-200">
+                <div x-show="openItem === 3" x-transition class="px-6 pt-6 pb-6 border-t border-gray-200">
                     <p class="text-gray-700 mb-4">
                         The simulator sends the following parameters based on your aggregator's specification:
                     </p>
@@ -65,7 +65,7 @@
                         <li><strong>Sequence Number:</strong> Increments with each request in the session</li>
                         <li><strong>Phone Number:</strong> The customer's phone number</li>
                         <li><strong>USSD Code:</strong> The input from the user</li>
-                        <li><strong>Network Operator:</strong> AT, Glo, MTN, or Telecel</li>
+                        <li><strong>Network Operator:</strong> AT, MTN, or Telecel</li>
                         <li><strong>Aggregator-specific fields:</strong> Additional fields required by the aggregator</li>
                     </ul>
                 </div>
@@ -78,7 +78,7 @@
                     <svg x-show="openItem !== 4" class="w-6 h-6 text-purple-800 flex-shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 14l-7 7m0 0l-7-7m7 7V3"></path></svg>
                     <svg x-show="openItem === 4" class="w-6 h-6 text-purple-800 flex-shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 10l7-7m0 0l7 7m-7-7v18"></path></svg>
                 </button>
-                <div x-show="openItem === 4" x-transition class="px-6 pb-6 border-t border-gray-200">
+                <div x-show="openItem === 4" x-transition class="px-6 pt-6 pb-6 border-t border-gray-200">
                     <p class="text-gray-700">
                         Not strictly required for testing, but it's recommended for production environments. The simulator supports both HTTP and HTTPS URLs. When deploying to production, always use HTTPS to ensure secure communication between the simulator and your endpoint.
                     </p>
@@ -92,7 +92,7 @@
                     <svg x-show="openItem !== 5" class="w-6 h-6 text-purple-800 flex-shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 14l-7 7m0 0l-7-7m7 7V3"></path></svg>
                     <svg x-show="openItem === 5" class="w-6 h-6 text-purple-800 flex-shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 10l7-7m0 0l7 7m-7-7v18"></path></svg>
                 </button>
-                <div x-show="openItem === 5" x-transition class="px-6 pb-6 border-t border-gray-200">
+                <div x-show="openItem === 5" x-transition class="px-6 pt-6 pb-6 border-t border-gray-200">
                     <p class="text-gray-700">
                         Each USSD session maintains a sequence number that increments with every request sent. This helps your endpoint track the flow of the conversation. For example:
                     </p>
@@ -111,7 +111,7 @@
                     <svg x-show="openItem !== 6" class="w-6 h-6 text-purple-800 flex-shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 14l-7 7m0 0l-7-7m7 7V3"></path></svg>
                     <svg x-show="openItem === 6" class="w-6 h-6 text-purple-800 flex-shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 10l7-7m0 0l7 7m-7-7v18"></path></svg>
                 </button>
-                <div x-show="openItem === 6" x-transition class="px-6 pb-6 border-t border-gray-200">
+                <div x-show="openItem === 6" x-transition class="px-6 pt-6 pb-6 border-t border-gray-200">
                     <p class="text-gray-700 mb-4">
                         The simulator supports the following USSD aggregators:
                     </p>
@@ -121,6 +121,7 @@
                         <li><strong>Nalo:</strong> SMS and USSD solutions provider</li>
                         <li><strong>Arkesel:</strong> Bulk SMS and USSD messaging platform</li>
                         <li><strong>Africa's Talking:</strong> Communications API platform</li>
+                        <li><strong>Speso:</strong> Hosts your USSD app on a shared shortcode extension, and signs each request</li>
                     </ul>
                 </div>
             </div>
@@ -132,7 +133,7 @@
                     <svg x-show="openItem !== 7" class="w-6 h-6 text-purple-800 flex-shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 14l-7 7m0 0l-7-7m7 7V3"></path></svg>
                     <svg x-show="openItem === 7" class="w-6 h-6 text-purple-800 flex-shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 10l7-7m0 0l7 7m-7-7v18"></path></svg>
                 </button>
-                <div x-show="openItem === 7" x-transition class="px-6 pb-6 border-t border-gray-200">
+                <div x-show="openItem === 7" x-transition class="px-6 pt-6 pb-6 border-t border-gray-200">
                     <p class="text-gray-700 mb-4">
                         Your endpoint should return appropriate responses for different scenarios:
                     </p>
@@ -154,9 +155,9 @@
                     <svg x-show="openItem !== 8" class="w-6 h-6 text-purple-800 flex-shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 14l-7 7m0 0l-7-7m7 7V3"></path></svg>
                     <svg x-show="openItem === 8" class="w-6 h-6 text-purple-800 flex-shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 10l7-7m0 0l7 7m-7-7v18"></path></svg>
                 </button>
-                <div x-show="openItem === 8" x-transition class="px-6 pb-6 border-t border-gray-200">
+                <div x-show="openItem === 8" x-transition class="px-6 pt-6 pb-6 border-t border-gray-200">
                     <p class="text-gray-700">
-                        Yes! The simulator allows you to test with different networks (AT, Glo, MTN, Telecel) and aggregators. This helps ensure your USSD application works correctly across different telecom providers and aggregation platforms. Simply change the network and aggregator dropdowns and send a new request.
+                        Yes! The simulator allows you to test with different networks (AT, MTN, Telecel) and aggregators. This helps ensure your USSD application works correctly across different telecom providers and aggregation platforms. Simply change the network and aggregator dropdowns and send a new request.
                     </p>
                 </div>
             </div>
@@ -168,7 +169,7 @@
                     <svg x-show="openItem !== 9" class="w-6 h-6 text-purple-800 flex-shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 14l-7 7m0 0l-7-7m7 7V3"></path></svg>
                     <svg x-show="openItem === 9" class="w-6 h-6 text-purple-800 flex-shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 10l7-7m0 0l7 7m-7-7v18"></path></svg>
                 </button>
-                <div x-show="openItem === 9" x-transition class="px-6 pb-6 border-t border-gray-200">
+                <div x-show="openItem === 9" x-transition class="px-6 pt-6 pb-6 border-t border-gray-200">
                     <p class="text-gray-700">
                         The Reset button clears the current USSD session and returns you to the simulator home page. This is useful when you want to:
                     </p>
@@ -187,7 +188,7 @@
                     <svg x-show="openItem !== 10" class="w-6 h-6 text-purple-800 flex-shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 14l-7 7m0 0l-7-7m7 7V3"></path></svg>
                     <svg x-show="openItem === 10" class="w-6 h-6 text-purple-800 flex-shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 10l7-7m0 0l7 7m-7-7v18"></path></svg>
                 </button>
-                <div x-show="openItem === 10" x-transition class="px-6 pb-6 border-t border-gray-200">
+                <div x-show="openItem === 10" x-transition class="px-6 pt-6 pb-6 border-t border-gray-200">
                     <p class="text-gray-700 mb-4">
                         Yes! You can share pre-filled simulator links by adding query parameters to the URL. Click the example below to try it:
                     </p>
@@ -200,9 +201,9 @@
                     <ul class="list-disc list-inside text-gray-700 space-y-1 ml-4">
                         <li><code class="bg-gray-200 px-2 py-1 rounded">url</code> - Host URL for your USSD endpoint</li>
                         <li><code class="bg-gray-200 px-2 py-1 rounded">method</code> - Request method (get or post)</li>
-                        <li><code class="bg-gray-200 px-2 py-1 rounded">network</code> - Network operator (at, glo, mtn, telecel)</li>
+                        <li><code class="bg-gray-200 px-2 py-1 rounded">network</code> - Network operator (at, mtn, telecel)</li>
                         <li><code class="bg-gray-200 px-2 py-1 rounded">phone</code> - Phone number</li>
-                        <li><code class="bg-gray-200 px-2 py-1 rounded">aggregator</code> - Aggregator (korba, nsano, nalo, arkesel, africastalking)</li>
+                        <li><code class="bg-gray-200 px-2 py-1 rounded">aggregator</code> - Aggregator (korba, nsano, nalo, arkesel, africastalking, speso)</li>
                         <li><code class="bg-gray-200 px-2 py-1 rounded">ussd</code> - Initial USSD code</li>
                     </ul>
                 </div>
@@ -215,7 +216,7 @@
                     <svg x-show="openItem !== 11" class="w-6 h-6 text-purple-800 flex-shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 14l-7 7m0 0l-7-7m7 7V3"></path></svg>
                     <svg x-show="openItem === 11" class="w-6 h-6 text-purple-800 flex-shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 10l7-7m0 0l7 7m-7-7v18"></path></svg>
                 </button>
-                <div x-show="openItem === 11" x-transition class="px-6 pb-6 border-t border-gray-200">
+                <div x-show="openItem === 11" x-transition class="px-6 pt-6 pb-6 border-t border-gray-200">
                     <p class="text-gray-700 mb-4">
                         If you're experiencing connection issues:
                     </p>

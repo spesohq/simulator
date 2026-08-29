@@ -25,30 +25,28 @@ class Engine
             throw NoAggregator::create();
         }
 
+        $payload = $aggregator::formRequest(
+            $sessionId,
+            $phoneNumber,
+            $network,
+            $input,
+            $sequence
+        );
+
+        $request = Http::withHeaders(
+            method_exists($aggregator, 'headers') ? $aggregator::headers($payload) : []
+        );
+
         if ($method == 'get') {
-            $response = Http::get(
-                $url,
-                $aggregator::formRequest(
-                    $sessionId,
-                    $phoneNumber,
-                    $network,
-                    $input,
-                    $sequence
-                )
-            );
+            $response = $request->get($url, $payload);
         }
 
         if ($method == 'post') {
-            $response = Http::asForm()->post(
-                $url,
-                $aggregator::formRequest(
-                    $sessionId,
-                    $phoneNumber,
-                    $network,
-                    $input,
-                    $sequence
-                )
-            );
+            // Aggregators that sign the request body post JSON, so the bytes the
+            // endpoint verifies are the bytes the signature was taken over.
+            $response = method_exists($aggregator, 'sendsJson') && $aggregator::sendsJson()
+                ? $request->asJson()->post($url, $payload)
+                : $request->asForm()->post($url, $payload);
         }
 
         if ($response === null) {
@@ -82,6 +80,10 @@ class Engine
 
         if ($aggregatorName === 'africastalking') {
             return AfricasTalking::class;
+        }
+
+        if ($aggregatorName === 'speso') {
+            return Speso::class;
         }
 
         return null;

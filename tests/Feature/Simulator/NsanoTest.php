@@ -15,7 +15,6 @@ class NsanoTest extends TestCase
     {
         return [
             ['airteltigo', 'AirtelTigo'],
-            ['glo', 'Glo'],
             ['mtn', 'MTN'],
             ['vodafone', 'Vodafone'],
         ];

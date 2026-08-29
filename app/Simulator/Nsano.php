@@ -19,9 +19,6 @@ class Nsano implements Aggregator
                     case 'at':
                         return 'AirtelTigo';
                     break;
-                    case 'glo':
-                        return 'Glo';
-                    break;
                     case 'mtn':
                         return 'MTN';
                     break;

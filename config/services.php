@@ -24,6 +24,16 @@ return [
         'token' => env('POSTMARK_TOKEN'),
     ],
 
+    /*
+     | Speso signs each USSD request with an extension's signing secret. Set
+     | these to have the simulator sign its requests the same way, so an
+     | endpoint that verifies the signature can be tested end to end.
+     */
+    'speso' => [
+        'secret' => env('SPESO_EXTENSION_SECRET'),
+        'extension' => env('SPESO_EXTENSION_CODE'),
+    ],
+
     'ses' => [
         'key' => env('AWS_ACCESS_KEY_ID'),
         'secret' => env('AWS_SECRET_ACCESS_KEY'),
