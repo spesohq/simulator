@@ -48,29 +48,29 @@
 @endphp
 
 @section('content')
-    <section class="mx-auto w-full max-w-4xl px-5 py-10 sm:px-6 lg:py-14">
-        <div>
-            <h1 class="text-3xl font-medium tracking-tight">How it works</h1>
-            <p class="mt-3 max-w-2xl text-[0.95rem]/relaxed">The simulator stands in for the aggregator and the caller, so you can test your USSD endpoint before you integrate it.</p>
+    <section class="mx-auto w-full max-w-3xl px-5 py-12 sm:px-6 lg:py-20">
+        <div class="text-center">
+            <h1 class="text-4xl/[1.05] font-medium tracking-[-0.045em] sm:text-6xl/[1.02]">How it works</h1>
+            <p class="mx-auto mt-5 max-w-xl text-base/relaxed">The simulator stands in for the aggregator and the caller, so you can test your USSD endpoint before you integrate it.</p>
         </div>
 
-        <ol class="mt-8 grid gap-3 sm:grid-cols-2">
+        <ol class="mt-12 space-y-3">
             @foreach ($steps as $step)
-                <li class="rounded-[1.25rem] border border-ink/[0.07] bg-white p-6">
-                    <div class="flex items-center justify-between">
-                        <span class="flex size-11 items-center justify-center rounded-2xl bg-grape-soft text-grape">
-                            <x-icon :name="$step['icon']" :size="20" />
-                        </span>
-                        <span class="text-sm font-medium text-ink-mute">Step {{ $loop->iteration }}</span>
+                <li class="flex flex-col gap-4 rounded-[1.25rem] border border-ink/[0.07] bg-white p-6 sm:flex-row sm:gap-5 sm:p-7">
+                    <span class="flex size-11 shrink-0 items-center justify-center rounded-2xl bg-grape-soft text-grape">
+                        <x-icon :name="$step['icon']" :size="20" />
+                    </span>
+                    <div class="min-w-0">
+                        <p class="text-sm font-medium text-ink-mute">Step {{ $loop->iteration }}</p>
+                        <h2 class="mt-1 text-xl font-medium tracking-[-0.03em]">{{ $step['title'] }}</h2>
+                        <div class="prose-sim mt-3 [&_code]:break-all">{!! $step['body'] !!}</div>
                     </div>
-                    <h2 class="mt-6 text-lg font-medium">{{ $step['title'] }}</h2>
-                    <div class="prose-sim mt-4">{!! $step['body'] !!}</div>
                 </li>
             @endforeach
         </ol>
 
-        <div class="mt-3 rounded-[1.25rem] bg-ink p-6 text-cream">
-            <h2 class="text-lg font-medium text-white">Tips for a smooth test run</h2>
+        <div class="mt-3 rounded-[1.25rem] bg-ink p-6 text-cream sm:p-7">
+            <h2 class="text-xl font-medium tracking-[-0.03em] text-white">Tips for a smooth test run</h2>
             <ul class="mt-6 grid gap-4 sm:grid-cols-2">
                 @foreach ($tips as $tip)
                     <li class="flex gap-3 text-sm/relaxed text-cream/80">

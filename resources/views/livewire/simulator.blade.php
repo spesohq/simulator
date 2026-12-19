@@ -135,7 +135,7 @@
                     @foreach ($customRequestFields as $key => $label)
                         <label class="block text-[0.7rem] text-ink-mute">
                             {{ $label }}
-                            <input wire:model="custom.{{ $key }}" type="text" spellcheck="false" placeholder="Leave out" class="field-sm mt-1 font-mono">
+                            <input wire:model="custom.{{ $key }}" type="text" spellcheck="false" placeholder="Leave out" class="field-sm mt-1">
                         </label>
                     @endforeach
                     @foreach ($customRequestChoices as $key => [$label, $choices])
@@ -164,7 +164,7 @@
                             @foreach ($customResponseFields as $key => $label)
                                 <label class="block text-[0.7rem] text-ink-mute {{ $key === 'continue_value' ? 'col-span-2' : '' }}">
                                     {{ $label }}
-                                    <input wire:model="custom.{{ $key }}" type="text" spellcheck="false" class="field-sm mt-1 font-mono">
+                                    <input wire:model="custom.{{ $key }}" type="text" spellcheck="false" class="field-sm mt-1">
                                 </label>
                             @endforeach
                         </div>
@@ -175,14 +175,14 @@
             </fieldset>
 
             <div x-data="{ open: {{ $headers || $timeout ? 'true' : 'false' }} }" class="border-t border-ink/[0.07] pt-3">
-                <button type="button" x-on:click="open = ! open" x-bind:aria-expanded="open" class="flex w-full items-center gap-2 text-xs font-medium text-ink-soft transition hover:text-ink">
-                    <x-icon name="chevron" :size="14" class="transition-transform" x-bind:class="open || '-rotate-90'" />
-                    Headers &amp; timeout
+                <button type="button" x-on:click="open = ! open" x-bind:aria-expanded="open" class="flex w-full items-center gap-2 pr-3.5 text-xs font-medium text-ink-soft transition hover:text-ink">
+                    <span class="flex-1 text-left">Headers &amp; timeout</span>
                     @if ($headers || $timeout)
-                        <span class="ml-auto rounded-full bg-grape-soft px-2 py-0.5 text-[0.65rem] text-grape">
+                        <span class="rounded-full bg-grape-soft px-2 py-0.5 text-[0.65rem] text-grape">
                             {{ collect([$headers ? count($headers).' '.str('header')->plural(count($headers)) : null, $timeout ? "{$timeout} s timeout" : null])->filter()->join(' · ') }}
                         </span>
                     @endif
+                    <x-icon name="chevron" :size="18" class="shrink-0 text-ink-mute transition" x-bind:class="open && 'rotate-180'" />
                 </button>
 
                 <div x-cloak x-show="open" x-collapse>
@@ -198,8 +198,8 @@
                     <div class="space-y-2">
                         @foreach ($headers as $index => $header)
                             <div wire:key="header-{{ $index }}" class="flex gap-1.5">
-                                <input wire:model="headers.{{ $index }}.name" type="text" placeholder="Authorization" aria-label="Header name" spellcheck="false" class="field-sm w-2/5 bg-cream ring-transparent font-mono">
-                                <input wire:model="headers.{{ $index }}.value" type="text" placeholder="Bearer …" aria-label="Header value" spellcheck="false" class="field-sm bg-cream ring-transparent font-mono">
+                                <input wire:model="headers.{{ $index }}.name" type="text" placeholder="Authorization" aria-label="Header name" spellcheck="false" class="field-sm w-2/5 bg-cream ring-transparent">
+                                <input wire:model="headers.{{ $index }}.value" type="text" placeholder="Bearer …" aria-label="Header value" spellcheck="false" class="field-sm bg-cream ring-transparent">
                                 <button type="button" wire:click="removeHeader({{ $index }})" class="shrink-0 rounded-lg px-2 text-ink-mute transition hover:text-[#b83a12]">
                                     <span class="sr-only">Remove header</span>
                                     <x-icon name="close" :size="14" />
