@@ -53,11 +53,11 @@
                     <span class="text-sm font-medium text-ink">USSD Simulator</span>
                 </a>
 
-                <nav class="ml-auto hidden items-center gap-1 text-sm md:flex" aria-label="Main">
+                <nav class="ml-auto hidden items-center gap-2 text-sm md:flex" aria-label="Main">
                     @foreach ($navLinks as [$label, $href, $active, $external])
                         <a href="{{ $href }}" @if ($active) aria-current="page" @endif
                             @if ($external) target="_blank" rel="noreferrer" @endif
-                            class="inline-flex items-center gap-1 rounded-full px-3 py-1.5 font-medium transition hover:bg-ink/5 {{ $active ? 'bg-ink/5 text-ink' : 'text-ink-soft' }}">
+                            class="inline-flex items-center gap-1.5 rounded-full px-3.5 py-1.5 font-medium transition hover:bg-ink/5 {{ $active ? 'bg-grape-soft text-grape' : 'text-ink-soft hover:text-ink' }}">
                             {{ $label }}
                             @if ($external)
                                 <x-icon name="send" :size="12" class="text-ink-mute" />
@@ -66,7 +66,7 @@
                         </a>
                     @endforeach
 
-                    <a href="{{ $tryItOut }}" class="ml-2 rounded-full bg-ink px-4 py-1.5 font-medium text-white transition hover:bg-grape">Load example</a>
+                    <a href="{{ $tryItOut }}" class="ml-4 rounded-full bg-grape px-4 py-1.5 font-medium text-white transition hover:bg-grape-deep">Load example</a>
                 </nav>
 
                 <button type="button" x-on:click="menuOpen = ! menuOpen" x-bind:aria-expanded="menuOpen" aria-controls="mobile-menu"
@@ -104,8 +104,8 @@
 
         <footer class="border-t border-ink/[0.07] bg-white">
             <div class="flex flex-wrap items-center justify-between gap-x-6 gap-y-1 px-4 py-3 text-xs text-ink-mute sm:px-6">
-                <p>Open source under the <a href="https://github.com/spesohq/simulator/blob/main/LICENSE.md" target="_blank" rel="noreferrer" class="hover:text-ink">MIT License</a> · A Digital Public Good for USSD developers</p>
-                <p>&copy; {{ date('Y') }} <a href="https://speso.co" target="_blank" rel="noreferrer" class="hover:text-ink">Speso Technologies Limited</a></p>
+                <p>Open source under the <a href="https://github.com/spesohq/simulator/blob/main/LICENSE.md" target="_blank" rel="noreferrer" class="underline decoration-ink/25 underline-offset-[3px] transition hover:text-ink hover:decoration-ink">MIT License</a></p>
+                <p>&copy; {{ date('Y') }} <a href="https://speso.co" target="_blank" rel="noreferrer" class="underline decoration-ink/25 underline-offset-[3px] transition hover:text-ink hover:decoration-ink">Speso Technologies Limited</a></p>
             </div>
         </footer>
 

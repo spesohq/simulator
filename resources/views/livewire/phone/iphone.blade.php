@@ -7,14 +7,13 @@
     ];
 
     $alertOpen = filled($output);
-    $dialled = $history[0]['input'] ?? '';
     $limit = \App\Livewire\Simulator::MAX_MESSAGE_LENGTH;
     $isCut = $alertOpen && in_array($lastStatus, ['open', 'ended']) && mb_strlen($output) > $limit;
     $awaitingReply = $alertOpen && $lastStatus === 'open';
     $primaryAction = $alertOpen && ! $awaitingReply ? '$wire.dismiss()' : '$wire.sendRequest()';
 @endphp
 
-<section class="flex items-start justify-center bg-cream px-5 py-8 lg:overflow-y-auto lg:overscroll-contain lg:px-10" aria-label="Phone">
+<section class="flex items-start justify-center bg-cream bg-[radial-gradient(28rem_22rem_at_12%_8%,rgba(199,125,255,0.32),transparent_70%),radial-gradient(26rem_20rem_at_92%_96%,rgba(255,138,92,0.22),transparent_70%),linear-gradient(180deg,#ffffff_0%,#e9ebec_100%)] px-5 py-8 lg:overflow-y-auto lg:overscroll-contain lg:px-10" aria-label="Phone">
     <div class="w-[300px]"
         x-data="{ input: $wire.entangle('input'), press(key) { this.input = (this.input ?? '') + key }, erase() { this.input = (this.input ?? '').slice(0, -1) } }">
         <div class="relative rounded-[3rem] bg-[linear-gradient(145deg,#6f707a_0%,#2a2b31_18%,#8e8f99_38%,#3a3b42_62%,#7d7e88_82%,#232429_100%)] p-[3px] shadow-[0_30px_60px_-24px_rgba(28,28,30,0.5)]">
@@ -36,10 +35,9 @@
                     <div class="flex flex-1 flex-col items-center justify-center px-6">
                         <label for="dialer-input" class="sr-only">Number to dial</label>
                         {{-- The reply typed in an alert shares the input property, so while an alert is
-                             open the dialer shows the code that started the session, as an iPhone does. --}}
+                             open the dialer shows nothing, keeping its height so the keypad never moves. --}}
                         @if ($alertOpen)
-                            <input id="dialer-input" wire:key="dialer-dialled" type="text" value="{{ $dialled }}" readonly disabled
-                                class="w-full bg-transparent text-center text-[2.1rem] tracking-tight text-black">
+                            <span wire:key="dialer-hidden" class="block h-[3.15rem]" aria-hidden="true"></span>
                             <span class="mt-1 h-4" aria-hidden="true"></span>
                         @else
                             <input id="dialer-input" wire:key="dialer-live" x-model="input" x-on:keydown.enter.prevent="{{ $primaryAction }}" type="text" name="input"
@@ -78,7 +76,7 @@
 
                     <span class="absolute bottom-[7px] left-1/2 h-[5px] w-[36%] -translate-x-1/2 rounded-full bg-black" aria-hidden="true"></span>
 
-                    <div wire:loading.flex wire:target="sendRequest,replay" class="absolute inset-0 z-10 items-center justify-center bg-black/25">
+                    <div wire:loading.flex wire:target="sendRequest,replay" class="absolute inset-0 z-10 items-center justify-center bg-[linear-gradient(160deg,rgba(139,92,246,0.5)_0%,rgba(108,30,212,0.6)_55%,rgba(74,20,160,0.72)_100%)]">
                         <div class="flex w-[250px] items-center justify-center gap-3 rounded-[14px] bg-[#f2f2f7]/95 px-4 py-5 text-[0.82rem] shadow-[0_20px_40px_-20px_rgba(0,0,0,0.5)] backdrop-blur-xl">
                             <span class="size-4 animate-spin rounded-full border-2 border-black/15 border-t-black/60"></span>
                             USSD code running…
@@ -86,7 +84,7 @@
                     </div>
 
                     @if ($alertOpen)
-                        <div wire:key="alert-{{ $sessionId }}-{{ count($history) }}" wire:loading.remove wire:target="sendRequest,replay" class="absolute inset-0 z-10 flex items-center justify-center bg-black/25" role="alertdialog" aria-live="polite" aria-label="USSD message">
+                        <div wire:key="alert-{{ $sessionId }}-{{ count($history) }}" wire:loading.remove wire:target="sendRequest,replay" class="absolute inset-0 z-10 flex items-center justify-center bg-[linear-gradient(160deg,rgba(139,92,246,0.5)_0%,rgba(108,30,212,0.6)_55%,rgba(74,20,160,0.72)_100%)]" role="alertdialog" aria-live="polite" aria-label="USSD message">
                             <div x-data="countdown({{ $awaitingReply ? $timeout : 0 }})" class="w-[250px] overflow-hidden rounded-[14px] bg-[#f2f2f7]/95 text-center shadow-[0_20px_40px_-20px_rgba(0,0,0,0.5)] backdrop-blur-xl">
                                 <div class="px-4 pt-4 pb-3.5">
                                     @if ($isCut)
