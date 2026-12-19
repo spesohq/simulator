@@ -93,13 +93,13 @@
 @endphp
 
 @section('content')
-    <section class="mx-auto w-full max-w-4xl px-5 py-10 sm:px-6 lg:py-14">
-        <div>
-            <h1 class="text-3xl font-medium tracking-tight">Frequently asked questions</h1>
-            <p class="mt-3 max-w-2xl text-[0.95rem]/relaxed">Everything you need to know about testing USSD flows with the simulator.</p>
+    <section class="mx-auto w-full max-w-3xl px-5 py-12 sm:px-6 lg:py-20">
+        <div class="text-center">
+            <h1 class="text-4xl/[1.05] font-medium tracking-[-0.045em] sm:text-6xl/[1.02]">Frequently asked questions</h1>
+            <p class="mx-auto mt-5 max-w-xl text-base/relaxed">Everything you need to know about testing USSD flows with the simulator.</p>
         </div>
 
-        <div x-data="{ open: 0 }" class="mt-8 space-y-2">
+        <div x-data="{ open: 0 }" class="mt-12 space-y-2">
             @foreach ($questions as $question => $answer)
                 <div class="overflow-hidden rounded-[1.25rem] border border-ink/[0.07] bg-white">
                     <button type="button" x-on:click="open = open === {{ $loop->index }} ? null : {{ $loop->index }}"

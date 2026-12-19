@@ -316,7 +316,7 @@ class SimulatorToolsTest extends TestCase
             ->assertSee('Cut at 182 of 184 characters');
     }
 
-    public function testWhileAnAlertIsOpenTheDialerShowsTheDialledCodeNotTheReply()
+    public function testWhileAnAlertIsOpenTheDialerShowsNoTextButTheKeypadStays()
     {
         Http::fake(['*' => Http::response(['message' => 'Menu', 'action' => 'input'])]);
 
@@ -327,8 +327,12 @@ class SimulatorToolsTest extends TestCase
 
         $html = $component->html();
 
-        $this->assertMatchesRegularExpression('/id="dialer-input"[^>]*value="\*721#"/', $html);
-        $this->assertDoesNotMatchRegularExpression('/id="dialer-input"[^>]*x-model/', $html);
+        $this->assertStringNotContainsString('id="dialer-input"', $html);
+        $this->assertStringContainsString('aria-label="5"', $html);
+
+        $component->call('dismiss');
+
+        $this->assertStringContainsString('id="dialer-input"', $component->html());
     }
 
     protected function connected(): Testable
