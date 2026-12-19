@@ -9,11 +9,11 @@
     ]);
 
     $navLinks = [
-        ['Simulator', route('home'), request()->routeIs('home')],
-        ['How it works', route('how-it-works'), request()->routeIs('how-it-works')],
-        ['FAQ', route('faq'), request()->routeIs('faq')],
-        ['Docs', 'https://docs.speso.co', false],
-        ['GitHub', 'https://github.com/spesohq/simulator', false],
+        ['Simulator', route('home'), request()->routeIs('home'), false],
+        ['How it works', route('how-it-works'), request()->routeIs('how-it-works'), false],
+        ['FAQ', route('faq'), request()->routeIs('faq'), false],
+        ['Docs', 'https://docs.speso.co', false, true],
+        ['GitHub', 'https://github.com/spesohq/simulator', false, true],
     ];
 @endphp
 
@@ -54,12 +54,12 @@
                 </a>
 
                 <nav class="ml-auto hidden items-center gap-1 text-sm md:flex" aria-label="Main">
-                    @foreach ($navLinks as [$label, $href, $active])
+                    @foreach ($navLinks as [$label, $href, $active, $external])
                         <a href="{{ $href }}" @if ($active) aria-current="page" @endif
-                            @if (str_starts_with($href, 'https://')) target="_blank" rel="noreferrer" @endif
+                            @if ($external) target="_blank" rel="noreferrer" @endif
                             class="inline-flex items-center gap-1 rounded-full px-3 py-1.5 font-medium transition hover:bg-ink/5 {{ $active ? 'bg-ink/5 text-ink' : 'text-ink-soft' }}">
                             {{ $label }}
-                            @if (str_starts_with($href, 'https://'))
+                            @if ($external)
                                 <x-icon name="send" :size="12" class="text-ink-mute" />
                                 <span class="sr-only">(opens in a new tab)</span>
                             @endif
@@ -81,12 +81,12 @@
             <div id="mobile-menu" x-cloak x-show="menuOpen" x-transition.opacity x-on:click.outside="menuOpen = false"
                 class="absolute inset-x-0 top-full border-b border-ink/[0.07] bg-white p-3 shadow-[0_24px_50px_-24px_rgba(28,28,30,0.35)] md:hidden">
                 <ul class="text-sm font-medium">
-                    @foreach ($navLinks as [$label, $href, $active])
+                    @foreach ($navLinks as [$label, $href, $active, $external])
                         <li>
-                            <a href="{{ $href }}" @if (str_starts_with($href, 'https://')) target="_blank" rel="noreferrer" @endif
+                            <a href="{{ $href }}" @if ($external) target="_blank" rel="noreferrer" @endif
                                 class="flex items-center justify-between rounded-xl px-3 py-2.5 transition hover:bg-cream {{ $active ? 'text-grape' : 'text-ink' }}">
                                 {{ $label }}
-                                @if (str_starts_with($href, 'https://'))
+                                @if ($external)
                                     <x-icon name="send" :size="14" class="text-ink-mute" />
                                     <span class="sr-only">(opens in a new tab)</span>
                                 @endif
