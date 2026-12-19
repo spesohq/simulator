@@ -7,6 +7,7 @@
     ];
 
     $alertOpen = filled($output);
+    $dialled = $history[0]['input'] ?? '';
     $limit = \App\Livewire\Simulator::MAX_MESSAGE_LENGTH;
     $isCut = $alertOpen && in_array($lastStatus, ['open', 'ended']) && mb_strlen($output) > $limit;
     $awaitingReply = $alertOpen && $lastStatus === 'open';
@@ -27,14 +28,25 @@
                         </span>
                     </div>
 
-                    <div class="absolute top-[10px] left-1/2 h-[26px] w-[32%] -translate-x-1/2 rounded-full bg-black" aria-hidden="true"></div>
+                    {{-- iPhone 18 Pro: with part of Face ID under the screen, the Dynamic Island is about a third narrower. --}}
+                    <div class="absolute top-[11px] left-1/2 flex h-[22px] w-[21%] -translate-x-1/2 items-center justify-end rounded-full bg-black pr-[7px]" aria-hidden="true">
+                        <span class="size-[7px] rounded-full bg-[radial-gradient(circle_at_35%_35%,#3a3f5c_0%,#141625_55%,#05060a_100%)] ring-1 ring-white/[0.06]"></span>
+                    </div>
 
                     <div class="flex flex-1 flex-col items-center justify-center px-6">
                         <label for="dialer-input" class="sr-only">Number to dial</label>
-                        <input id="dialer-input" x-model="input" x-on:keydown.enter.prevent="{{ $primaryAction }}" type="text" name="input"
-                            inputmode="none" autocomplete="off" spellcheck="false" @disabled($alertOpen)
-                            class="w-full bg-transparent text-center text-[2.1rem] tracking-tight text-black caret-[#34c759] focus:outline-none">
-                        <span class="mt-1 h-4 text-[0.8rem] text-[#007aff]" x-cloak x-show="input">Add Number</span>
+                        {{-- The reply typed in an alert shares the input property, so while an alert is
+                             open the dialer shows the code that started the session, as an iPhone does. --}}
+                        @if ($alertOpen)
+                            <input id="dialer-input" wire:key="dialer-dialled" type="text" value="{{ $dialled }}" readonly disabled
+                                class="w-full bg-transparent text-center text-[2.1rem] tracking-tight text-black">
+                            <span class="mt-1 h-4" aria-hidden="true"></span>
+                        @else
+                            <input id="dialer-input" wire:key="dialer-live" x-model="input" x-on:keydown.enter.prevent="{{ $primaryAction }}" type="text" name="input"
+                                inputmode="none" autocomplete="off" spellcheck="false"
+                                class="w-full bg-transparent text-center text-[2.1rem] tracking-tight text-black caret-[#34c759] focus:outline-none">
+                            <span class="mt-1 h-4 text-[0.8rem] text-[#007aff]" x-cloak x-show="input">Add Number</span>
+                        @endif
                     </div>
 
                     <div class="grid grid-cols-3 justify-items-center gap-x-5 gap-y-3 px-12 pb-11">
@@ -57,7 +69,7 @@
                             <svg width="22" height="22" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M6.6 10.8a15.1 15.1 0 0 0 6.6 6.6l2.2-2.2a1 1 0 0 1 1-.25 11.4 11.4 0 0 0 3.6.57 1 1 0 0 1 1 1V20a1 1 0 0 1-1 1A17 17 0 0 1 3 4a1 1 0 0 1 1-1h3.5a1 1 0 0 1 1 1c0 1.25.2 2.45.57 3.6a1 1 0 0 1-.25 1l-2.2 2.2Z"/></svg>
                         </button>
 
-                        <button type="button" x-on:click="erase()" x-cloak x-show="input" @disabled($alertOpen)
+                        <button type="button" x-on:click="erase()" x-cloak x-show="input && ! $wire.output" @disabled($alertOpen)
                             class="flex size-[52px] items-center justify-center text-[#c7c7cc] transition active:text-[#8e8e93]">
                             <span class="sr-only">Delete</span>
                             <svg width="24" height="19" viewBox="0 0 30 24" fill="currentColor" aria-hidden="true"><path d="M9.6 1.5A3 3 0 0 1 11.8.5H26a3 3 0 0 1 3 3v17a3 3 0 0 1-3 3H11.8a3 3 0 0 1-2.2-1L1 12l8.6-10.5Z"/><path d="m14.5 7.5 9 9m0-9-9 9" stroke="#fff" stroke-width="2" stroke-linecap="round"/></svg>

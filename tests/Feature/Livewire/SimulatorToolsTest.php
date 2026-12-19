@@ -316,6 +316,21 @@ class SimulatorToolsTest extends TestCase
             ->assertSee('Cut at 182 of 184 characters');
     }
 
+    public function testWhileAnAlertIsOpenTheDialerShowsTheDialledCodeNotTheReply()
+    {
+        Http::fake(['*' => Http::response(['message' => 'Menu', 'action' => 'input'])]);
+
+        $component = $this->connected()
+            ->set('input', '*721#')
+            ->call('sendRequest')
+            ->set('input', '42');
+
+        $html = $component->html();
+
+        $this->assertMatchesRegularExpression('/id="dialer-input"[^>]*value="\*721#"/', $html);
+        $this->assertDoesNotMatchRegularExpression('/id="dialer-input"[^>]*x-model/', $html);
+    }
+
     protected function connected(): Testable
     {
         return Livewire::test(Simulator::class)
