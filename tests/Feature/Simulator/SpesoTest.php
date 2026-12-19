@@ -4,13 +4,14 @@ namespace Tests\Feature\Simulator;
 
 use App\Simulator\Speso;
 use Illuminate\Foundation\Testing\WithFaker;
+use PHPUnit\Framework\Attributes\DataProvider;
 use Tests\TestCase;
 
 class SpesoTest extends TestCase
 {
     use WithFaker;
 
-    public function networks()
+    public static function networks(): array
     {
         return [
             ['at', 'AT'],
@@ -19,7 +20,7 @@ class SpesoTest extends TestCase
         ];
     }
 
-    /** @dataProvider networks */
+    #[DataProvider('networks')]
     public function testTheFirstRequestIsAnInitiationWithNoInput($networkName, $networkValue)
     {
         $sessionId = $this->faker->uuid;
@@ -44,7 +45,7 @@ class SpesoTest extends TestCase
         ], $request);
     }
 
-    /** @dataProvider networks */
+    #[DataProvider('networks')]
     public function testLaterRequestsCarryTheCallersInput($networkName, $networkValue)
     {
         $sessionId = $this->faker->uuid;
@@ -67,11 +68,21 @@ class SpesoTest extends TestCase
         ], $request);
     }
 
-    public function testItParsesTheCorrectResponseWithInput()
+    public static function actionsThatKeepTheSessionOpen(): array
+    {
+        return [
+            ['prompt'],
+            ['input'],
+            [' PROMPT '],
+        ];
+    }
+
+    #[DataProvider('actionsThatKeepTheSessionOpen')]
+    public function testAnyActionButEndKeepsTheSessionOpen($action)
     {
         $response = Speso::intepretResponse([
             'message' => 'Hello World',
-            'action' => 'input',
+            'action' => $action,
         ]);
 
         $this->assertEquals([
@@ -80,30 +91,27 @@ class SpesoTest extends TestCase
         ], $response);
     }
 
-    public function testItParsesTheCorrectResponseWithPrompt()
+    public static function repliesThatEndTheSession(): array
     {
-        $response = Speso::intepretResponse([
-            'message' => 'Goodbye',
-            'action' => 'prompt',
-        ]);
-
-        $this->assertEquals([
-            'message' => 'Goodbye',
-            'action' => 'prompt',
-        ], $response);
+        return [
+            'end' => [['message' => 'Done', 'action' => 'end'], 'Done'],
+            'end in capitals' => [['message' => 'Done', 'action' => ' END '], 'Done'],
+            'no action' => [['message' => 'Done'], 'Done'],
+            'action that is not text' => [['message' => 'Done', 'action' => true], 'Done'],
+            'no message' => [['action' => 'prompt'], ''],
+            'blank message' => [['message' => '  ', 'action' => 'prompt'], '  '],
+            'message that is not text' => [['message' => ['Done'], 'action' => 'prompt'], ''],
+            'not JSON' => [null, ''],
+        ];
     }
 
-    public function testAnEndedOrUnreadableResponseHangsUp()
+    #[DataProvider('repliesThatEndTheSession')]
+    public function testAnEndedOrUnreadableResponseHangsUp($reply, $message)
     {
         $this->assertEquals([
-            'message' => 'Done',
+            'message' => $message,
             'action' => 'prompt',
-        ], Speso::intepretResponse(['message' => 'Done', 'action' => 'end']));
-
-        $this->assertEquals([
-            'message' => '',
-            'action' => 'prompt',
-        ], Speso::intepretResponse([]));
+        ], Speso::intepretResponse($reply));
     }
 
     public function testItIsNotSignedWithoutASecret()

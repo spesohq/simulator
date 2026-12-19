@@ -1,0 +1,155 @@
+@import 'tailwindcss';
+
+@source '../../storage/framework/views/*.php';
+@source '../**/*.blade.php';
+
+/* Design tokens shared with speso.co (spesohq/website), so the simulator reads as
+   part of the same product family. */
+@theme {
+    --font-sans: 'Poppins', ui-sans-serif, system-ui, sans-serif, 'Apple Color Emoji', 'Segoe UI Emoji',
+        'Segoe UI Symbol', 'Noto Color Emoji';
+    --font-display: 'Poppins', ui-sans-serif, system-ui, sans-serif;
+
+    --color-cream: #f4f5f5;
+    --color-cream-deep: #e9ebec;
+    --color-ink: #1c1c1e;
+    --color-ink-soft: #4a4a50;
+    --color-ink-mute: #71717a;
+
+    --color-grape: #6c1ed4;
+    --color-grape-deep: #4a14a0;
+    --color-grape-soft: #f0e7fd;
+    --color-orchid: #c77dff;
+    --color-lime: #e3ff66;
+    --color-lime-deep: #cdf23c;
+    --color-ember: #ff8a5c;
+    --color-ember-soft: #ffe6dc;
+
+    --ease-out-expo: cubic-bezier(0.16, 1, 0.3, 1);
+    --ease-spring: cubic-bezier(0.34, 1.4, 0.5, 1);
+}
+
+@layer base {
+    :root {
+        color-scheme: light;
+    }
+
+    body {
+        @apply bg-cream text-ink-soft antialiased;
+    }
+
+    h1, h2, h3, h4, h5, h6 {
+        @apply font-display font-medium text-ink;
+    }
+
+    ::selection {
+        @apply bg-lime text-ink;
+    }
+
+    :focus-visible {
+        @apply outline-2 outline-offset-3 outline-grape;
+    }
+
+    [x-cloak] {
+        display: none !important;
+    }
+}
+
+@utility btn {
+    @apply inline-flex items-center justify-center gap-2 rounded-full px-7 py-3.5 text-[0.9rem] font-medium
+        transition duration-200 ease-spring hover:-translate-y-0.5;
+}
+
+@utility btn-primary {
+    @apply btn bg-grape text-white hover:bg-grape-deep;
+}
+
+@utility btn-ink {
+    @apply btn bg-ink text-cream hover:bg-black;
+}
+
+@utility btn-outline {
+    @apply btn border border-grape text-ink hover:bg-grape hover:text-white;
+}
+
+@layer components {
+    .shell {
+        @apply mx-auto w-full max-w-[82rem] px-5 sm:px-8 lg:px-10;
+    }
+
+    .eyebrow {
+        @apply text-[0.78rem] font-semibold tracking-[0.12em] text-grape uppercase;
+    }
+
+    .link-underline {
+        @apply font-semibold text-grape underline decoration-grape/30 underline-offset-4
+            transition hover:decoration-grape;
+    }
+
+    .field-label {
+        @apply mb-1.5 block text-xs font-medium text-ink-soft;
+    }
+
+    .field {
+        @apply flex h-11 w-full items-center gap-3 rounded-xl bg-cream px-3.5 text-sm text-ink
+            ring-1 ring-transparent transition placeholder:text-ink-mute focus:bg-white focus:ring-grape
+            focus:outline-none;
+    }
+
+    .field-sm {
+        @apply h-9 w-full min-w-0 rounded-lg bg-white px-2.5 text-xs text-ink ring-1 ring-ink/10 transition
+            placeholder:text-ink-mute focus:ring-grape focus:outline-none;
+    }
+
+    /* Native selects draw their arrow against the edge; this matches the pickers' chevron and spacing. */
+    .select {
+        @apply cursor-pointer appearance-none bg-no-repeat pr-8;
+        background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%2371717a' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='m6 9 6 6 6-6'/%3E%3C/svg%3E");
+        background-position: right 0.6rem center;
+        background-size: 14px;
+    }
+
+    .field.select {
+        @apply pr-10;
+        background-position: right 0.9rem center;
+        background-size: 18px;
+    }
+
+    .menu {
+        @apply absolute top-full right-0 z-40 mt-2 w-72 rounded-2xl bg-white p-2 text-sm
+            shadow-[0_24px_50px_-20px_rgba(28,28,30,0.35)] ring-1 ring-ink/5;
+    }
+
+    .tool-btn {
+        @apply inline-flex h-8 items-center gap-1.5 rounded-lg px-2.5 text-xs font-medium text-ink-soft transition
+            hover:bg-cream hover:text-ink disabled:pointer-events-none disabled:opacity-40;
+    }
+
+    /* The phone screen uses the platform's system font, as iOS does, so the
+       simulated USSD prompts read like the real thing. */
+    .ios {
+        font-family: -apple-system, BlinkMacSystemFont, 'SF Pro Text', 'Helvetica Neue', Helvetica, Arial, sans-serif;
+    }
+
+    .prose-sim p {
+        @apply mb-4 leading-relaxed;
+    }
+
+    .prose-sim ul,
+    .prose-sim ol {
+        @apply mb-4 space-y-2.5;
+    }
+
+    .prose-sim li {
+        @apply relative pl-6 leading-relaxed before:absolute before:top-[0.6em] before:left-0 before:size-2
+            before:rounded-full before:bg-lime-deep before:content-[''];
+    }
+
+    .prose-sim strong {
+        @apply font-semibold text-ink;
+    }
+
+    .prose-sim code {
+        @apply rounded-md bg-cream px-1.5 py-0.5 font-mono text-[0.85em] text-ink;
+    }
+}

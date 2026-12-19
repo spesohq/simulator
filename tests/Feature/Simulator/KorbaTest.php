@@ -3,25 +3,25 @@
 namespace Tests\Feature\Simulator;
 
 use App\Simulator\Korba;
-use Illuminate\Foundation\Testing\RefreshDatabase;
 use Illuminate\Foundation\Testing\WithFaker;
+use PHPUnit\Framework\Attributes\DataProvider;
 use Tests\TestCase;
 
 class KorbaTest extends TestCase
 {
     use WithFaker;
 
-    public function networks()
+    public static function networks(): array
     {
         return [
-            ['airteltigo', '06'],
+            ['at', '06'],
             ['unknown', '00'],
             ['mtn', '01'],
-            ['vodafone', '02'],
+            ['telecel', '02'],
         ];
     }
 
-    /** @dataProvider networks */
+    #[DataProvider('networks')]
     public function testItComposesTheCorrectRequest($networkName, $networkValue)
     {
         $sessionId = $this->faker->uuid;
@@ -45,7 +45,7 @@ class KorbaTest extends TestCase
         ]);
     }
 
-    /** @dataProvider networks */
+    #[DataProvider('networks')]
     public function testItComposesTheCorrectContinuesRequest($networkName, $networkValue)
     {
         $sessionId = $this->faker->uuid;

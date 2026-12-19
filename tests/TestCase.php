@@ -6,5 +6,11 @@ use Illuminate\Foundation\Testing\TestCase as BaseTestCase;
 
 abstract class TestCase extends BaseTestCase
 {
-    use CreatesApplication;
+    protected function setUp(): void
+    {
+        parent::setUp();
+
+        // The PHPUnit job runs without building front-end assets.
+        $this->withoutVite();
+    }
 }

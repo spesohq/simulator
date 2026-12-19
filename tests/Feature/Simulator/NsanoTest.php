@@ -3,24 +3,24 @@
 namespace Tests\Feature\Simulator;
 
 use App\Simulator\Nsano;
-use Illuminate\Foundation\Testing\RefreshDatabase;
 use Illuminate\Foundation\Testing\WithFaker;
+use PHPUnit\Framework\Attributes\DataProvider;
 use Tests\TestCase;
 
 class NsanoTest extends TestCase
 {
     use WithFaker;
 
-    public function networks()
+    public static function networks(): array
     {
         return [
-            ['airteltigo', 'AirtelTigo'],
+            ['at', 'AirtelTigo'],
             ['mtn', 'MTN'],
-            ['vodafone', 'Vodafone'],
+            ['telecel', 'Vodafone'],
         ];
     }
 
-    /** @dataProvider networks */
+    #[DataProvider('networks')]
     public function testItComposesTheCorrectRequest($networkName, $networkValue)
     {
         $sessionId = $this->faker->uuid;

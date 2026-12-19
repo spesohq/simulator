@@ -53,8 +53,9 @@ This project aligns with the [DPG Standard](https://digitalpublicgoods.net/stand
 These instructions will get you a copy of the project up and running on your local machine for development and testing purposes. See deployment for notes on how to deploy the project on a live system.
 
 ### Prerequisites
-- **PHP** 8.1+ (8.2/8.3 recommended) with extensions: `mbstring`, `openssl`, `pdo`, `ctype`, `json`, `tokenizer`, `xml`, `curl`
+- **PHP** 8.3+ (8.4 recommended) with extensions: `mbstring`, `openssl`, `pdo`, `ctype`, `json`, `tokenizer`, `xml`, `curl`
 - [Composer](https://getcomposer.org/doc/00-intro.md)
+- [Node.js](https://nodejs.org) 22+ and npm, to build the stylesheet (Vite + Tailwind CSS 4)
 - Optional (for local USSD callback testing): **ngrok** or **Cloudflared**
 
 ### Installing
@@ -80,6 +81,10 @@ copy .env.example .env
 
 # generate your application encryption key using 
 php artisan key:generate
+
+# install the front-end dependencies and build the stylesheet
+npm install
+npm run build
 ```
 
 ### Running the application
@@ -90,6 +95,8 @@ You can use the development server the ships with Laravel by running, from the p
 php artisan serve
 ```
 You can visit [http://localhost:8000](http://localhost:8000) to see the application in action.
+
+While changing views or styles, run `npm run dev` alongside it so the page reloads as you edit.
 
 
 ## Contributing  

@@ -1,99 +1,88 @@
 @extends('layouts.app')
 
-@section('title', 'How It Works')
+@section('title', 'How it works')
 @section('description', 'Learn how to use the Speso USSD Simulator to test and debug your USSD applications.')
 
+@php
+    $steps = [
+        [
+            'icon' => 'globe',
+            'title' => 'Configure your endpoint',
+            'body' => '
+                <ul>
+                    <li><strong>Host URL</strong>: the full URL of your USSD endpoint, such as <code>https://api.example.com/ussd</code></li>
+                    <li><strong>Method</strong>: <code>GET</code> or <code>POST</code></li>
+                    <li><strong>Network</strong>: AirtelTigo, MTN or Telecel</li>
+                    <li><strong>Phone number</strong>: ten digits starting with 0</li>
+                    <li><strong>Aggregator</strong>: Africa\'s Talking, Arkesel, Korba, Nalo, Nsano or Speso</li>
+                </ul>',
+        ],
+        [
+            'icon' => 'phone',
+            'title' => 'Dial a USSD code',
+            'body' => '
+                <p>Type the code on the simulator\'s phone, such as <code>*721#</code>, and press Send or Enter. Reply to each menu the same way, for example <code>1</code> or <code>2</code>.</p>
+                <p>The input clears after every request, ready for the next reply.</p>',
+        ],
+        [
+            'icon' => 'chat',
+            'title' => 'Read the response',
+            'body' => '
+                <p>The simulator forwards your input to your endpoint in the aggregator\'s format and shows the reply on the phone, exactly as a caller would see it.</p>
+                <p>The session badge on the form shows the session ID and step, so you can match each request to your logs.</p>',
+        ],
+        [
+            'icon' => 'refresh',
+            'title' => 'Reset and start over',
+            'body' => '
+                <p>Reset ends the session and clears the form, so your next dial starts a fresh session with a new session ID.</p>',
+        ],
+    ];
+
+    $tips = [
+        'Make sure your endpoint is publicly reachable, or tunnel to it with ngrok',
+        'Try every network and aggregator your app supports',
+        'Watch your endpoint logs to see the exact requests the simulator sends',
+        'Test the unhappy paths too: invalid replies, timeouts and early exits',
+    ];
+@endphp
+
 @section('content')
-    <h1 class="text-white font-semibold text-3xl tracking-wide mb-4">
-        How It Works
-    </h1>
-
-    <p class="text-white text-lg leading-relaxed mb-8">
-        The Speso USSD Simulator is a web-based tool designed for developers to test their USSD endpoint implementations before integration. Follow the guide below to get started.
-    </p>
-
-    <div class="space-y-8 pb-16">
-        <!-- Step 1 -->
-        <div class="bg-white rounded-lg shadow-lg p-6">
-            <h2 class="text-purple-800 font-bold text-2xl mb-4">
-                Step 1: Configure Your Endpoint
-            </h2>
-            <p class="text-gray-700 mb-4">
-                Enter your USSD endpoint details:
-            </p>
-            <ul class="list-disc list-inside text-gray-700 space-y-2 ml-4">
-                <li><strong>Host URL:</strong> The full URL of your USSD endpoint (e.g., https://api.example.com/ussd)</li>
-                <li><strong>Method:</strong> Choose between GET or POST request methods</li>
-                <li><strong>Network Operator:</strong> Select the telecom network (AT, MTN, or Telecel)</li>
-                <li><strong>Phone Number:</strong> Enter a valid 10-digit phone number starting with 0</li>
-                <li><strong>Aggregator:</strong> Choose your USSD aggregator (Korba, Nsano, Nalo, Arkesel, Africa's Talking, or Speso)</li>
-            </ul>
+    <section class="mx-auto w-full max-w-4xl px-5 py-10 sm:px-6 lg:py-14">
+        <div>
+            <h1 class="text-3xl font-medium tracking-tight">How it works</h1>
+            <p class="mt-3 max-w-2xl text-[0.95rem]/relaxed">The simulator stands in for the aggregator and the caller, so you can test your USSD endpoint before you integrate it.</p>
         </div>
 
-        <!-- Step 2 -->
-        <div class="bg-white rounded-lg shadow-lg p-6">
-            <h2 class="text-purple-800 font-bold text-2xl mb-4">
-                Step 2: Enter USSD Code
-            </h2>
-            <p class="text-gray-700 mb-4">
-                In the "Enter USSD Code" field, input your USSD code. Examples:
-            </p>
-            <ul class="list-disc list-inside text-gray-700 space-y-2 ml-4">
-                <li><code class="bg-gray-200 px-2 py-1 rounded">*721#</code> - Initial request</li>
-                <li><code class="bg-gray-200 px-2 py-1 rounded">1</code> - Menu selection response</li>
-                <li><code class="bg-gray-200 px-2 py-1 rounded">2</code> - Another menu selection</li>
-            </ul>
-            <p class="text-gray-700 mt-4">
-                The USSD code field will automatically clear after each request, allowing you to quickly send the next input.
-            </p>
-        </div>
+        <ol class="mt-8 grid gap-3 sm:grid-cols-2">
+            @foreach ($steps as $step)
+                <li class="rounded-[1.25rem] border border-ink/[0.07] bg-white p-6">
+                    <div class="flex items-center justify-between">
+                        <span class="flex size-11 items-center justify-center rounded-2xl bg-grape-soft text-grape">
+                            <x-icon :name="$step['icon']" :size="20" />
+                        </span>
+                        <span class="text-sm font-medium text-ink-mute">Step {{ $loop->iteration }}</span>
+                    </div>
+                    <h2 class="mt-6 text-lg font-medium">{{ $step['title'] }}</h2>
+                    <div class="prose-sim mt-4">{!! $step['body'] !!}</div>
+                </li>
+            @endforeach
+        </ol>
 
-        <!-- Step 3 -->
-        <div class="bg-white rounded-lg shadow-lg p-6">
-            <h2 class="text-purple-800 font-bold text-2xl mb-4">
-                Step 3: Send Request & View Response
-            </h2>
-            <p class="text-gray-700 mb-4">
-                Click the <strong>Send</strong> button to submit your USSD request. The simulator will:
-            </p>
-            <ul class="list-disc list-inside text-gray-700 space-y-2 ml-4">
-                <li>Forward your request to your endpoint</li>
-                <li>Display the response in the output panel</li>
-                <li>Clear the USSD code field for the next input</li>
+        <div class="mt-3 rounded-[1.25rem] bg-ink p-6 text-cream">
+            <h2 class="text-lg font-medium text-white">Tips for a smooth test run</h2>
+            <ul class="mt-6 grid gap-4 sm:grid-cols-2">
+                @foreach ($tips as $tip)
+                    <li class="flex gap-3 text-sm/relaxed text-cream/80">
+                        <x-icon name="check" :size="18" class="mt-0.5 shrink-0 text-lime" />
+                        {{ $tip }}
+                    </li>
+                @endforeach
             </ul>
-            <p class="text-gray-700 mt-4">
-                The output panel shows the raw response from your endpoint, helping you debug issues in real-time.
-            </p>
+            <a href="{{ route('home') }}" class="btn mt-8 bg-lime text-ink hover:bg-lime-deep">
+                Open the simulator
+                <x-icon name="arrow" :size="16" />
+            </a>
         </div>
-
-        <!-- Step 4 -->
-        <div class="bg-white rounded-lg shadow-lg p-6">
-            <h2 class="text-purple-800 font-bold text-2xl mb-4">
-                Step 4: Reset & Start Over
-            </h2>
-            <p class="text-gray-700 mb-4">
-                Use the <strong>Reset</strong> button to clear the session and start a fresh USSD flow. This will:
-            </p>
-            <ul class="list-disc list-inside text-gray-700 space-y-2 ml-4">
-                <li>Clear all input fields</li>
-                <li>End the current USSD session</li>
-                <li>Redirect you back to the simulator home</li>
-            </ul>
-        </div>
-
-        <!-- Tips -->
-        <div class="bg-white rounded-lg shadow-lg p-6">
-            <h2 class="text-purple-800 font-bold text-2xl mb-4">
-                💡 Tips & Best Practices
-            </h2>
-            <ul class="list-disc list-inside text-gray-700 space-y-2 ml-4">
-                <li>Ensure your endpoint is publicly accessible (or use ngrok for local testing)</li>
-                <li>Test with different networks and aggregators to ensure compatibility</li>
-                <li>Use meaningful phone numbers for testing (ensure they're valid 10-digit numbers)</li>
-                <li>Monitor your endpoint logs to see the exact requests being sent</li>
-                <li>Test both successful and error scenarios</li>
-                <li>Remember that each Send request increments the session sequence number</li>
-            </ul>
-        </div>
-    </div>
+    </section>
 @endsection

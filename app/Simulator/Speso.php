@@ -29,15 +29,21 @@ class Speso implements Aggregator
     }
 
     /**
-     * Only "input" keeps the session open. "prompt" is a final message and
-     * "end" is what Speso falls back to when a response cannot be read, so
-     * both hang up.
+     * Mirrors the Speso gateway. In a reply, "end" hangs up and any other
+     * action, including the documented "prompt", waits for the caller. A reply
+     * with no message or no action cannot be used, so it hangs up too. The
+     * values returned are the simulator's own: "input" means the session stays
+     * open and "prompt" means it is over.
      */
     public static function intepretResponse($response)
     {
+        $message = is_string($response['message'] ?? null) ? $response['message'] : '';
+        $action = is_string($response['action'] ?? null) ? strtolower(trim($response['action'])) : 'end';
+        $isOpen = trim($message) !== '' && $action !== 'end';
+
         return [
-            'message' => $response['message'] ?? '',
-            'action' => ($response['action'] ?? 'end') === 'input' ? 'input' : 'prompt',
+            'message' => $message,
+            'action' => $isOpen ? 'input' : 'prompt',
         ];
     }
 
