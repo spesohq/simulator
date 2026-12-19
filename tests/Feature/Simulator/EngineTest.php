@@ -6,7 +6,6 @@ use App\Simulator\Engine;
 use App\Simulator\NoAggregator;
 use App\Simulator\Speso;
 use App\Simulator\UnknownMethod;
-use Illuminate\Foundation\Testing\RefreshDatabase;
 use Illuminate\Foundation\Testing\WithFaker;
 use Illuminate\Support\Facades\Http;
 use Tests\TestCase;
@@ -23,7 +22,7 @@ class EngineTest extends TestCase
             $this->faker->uuid,
             $this->faker->url,
             $this->faker->randomElement(['GET', 'POST']),
-            $this->faker->randomElement(['airteltigo', 'mtn', 'glo', 'vodafone']),
+            $this->faker->randomElement(['at', 'mtn', 'telecel']),
             sprintf('0%d', $this->faker->randomNumber(9, true)),
             'wrong_aggregrator',
             $this->faker->randomDigit,
@@ -76,7 +75,7 @@ class EngineTest extends TestCase
             $this->faker->uuid,
             $this->faker->url,
             'PUT',
-            $this->faker->randomElement(['airteltigo', 'mtn', 'glo', 'vodafone']),
+            $this->faker->randomElement(['at', 'mtn', 'telecel']),
             sprintf('0%d', $this->faker->randomNumber(9, true)),
             'korba',
             $this->faker->randomDigit,

@@ -1,132 +1,114 @@
+@php
+    $tryItOut = route('home', [
+        'url' => 'https://birthreg.speso.co/ussd',
+        'method' => 'post',
+        'network' => 'mtn',
+        'phone' => '0544909090',
+        'aggregator' => 'nalo',
+        'ussd' => '*920*28#',
+    ]);
+
+    $navLinks = [
+        ['Simulator', route('home'), request()->routeIs('home')],
+        ['How it works', route('how-it-works'), request()->routeIs('how-it-works')],
+        ['FAQ', route('faq'), request()->routeIs('faq')],
+        ['Docs', 'https://docs.speso.co', false],
+        ['GitHub', 'https://github.com/spesohq/simulator', false],
+    ];
+@endphp
+
 <!DOCTYPE html>
-<html lang="{{ str_replace('_', '-', app()->getLocale()) }}">
+<html lang="{{ str_replace('_', '-', app()->getLocale()) }}" class="h-full">
     <head>
         <meta charset="utf-8">
         <meta name="viewport" content="width=device-width, initial-scale=1">
+        <meta name="theme-color" content="#ffffff">
+        <meta name="format-detection" content="telephone=no">
 
-        <title>@yield('title') | Speso USSD Simulator</title>
+        <title>@yield('title') · Speso</title>
         <meta name="description" content="@yield('description')">
         <meta name="keywords" content="USSD Simulator, Speso, Laravel USSD, Livewire, USSD testing, USSD applications, telecom, Africa fintech, mobile simulator">
 
-        <!-- Fonts -->
-        <link href="https://fonts.googleapis.com/css2?family=Muli:ital,wght@0,200;0,300;0,400;0,500;0,600;0,700;0,800;0,900;1,200;1,300;1,400;1,500;1,600;1,700;1,800;1,900&family=Ubuntu:ital,wght@0,300;0,400;0,500;0,700;1,300;1,400;1,500;1,700&display=swap" rel="stylesheet">
+        <link rel="icon" href="{{ asset('img/speso-icon.png') }}" type="image/png">
+        <link rel="apple-touch-icon" href="{{ asset('img/speso-icon.png') }}">
 
-        <!-- Tailwind CDN fallback for development (temporary) -->
-        @if (config('app.env') !== 'production')
-            <!-- Using CDN only in non-production to provide visual utilities while local CSS build is disabled -->
-            <link href="https://cdn.jsdelivr.net/npm/tailwindcss@1.4.6/dist/tailwind.min.css" rel="stylesheet">
-        @endif
-        <!-- Scripts -->
-        <script src="{{ config('app.env') === 'production' ? secure_asset('js/app.js') : asset('js/app.js') }}"></script>
+        <link rel="preconnect" href="https://fonts.googleapis.com">
+        <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+        <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600&display=swap">
 
-        <!-- Styles -->
-        <link href="{{ config('app.env') === 'production' ? secure_asset('css/app.css') : asset('css/app.css') }}" rel="stylesheet">
+        @vite(['resources/css/app.css', 'resources/js/simulator.js'])
 
-        <link rel="icon" type="image/x-icon" href="{{ asset('img/favicon.png') }}">
-
-        <!-- Alpine only hides x-show elements once it boots, so anything it owns is
-             painted in its "shown" state first. Cloaking keeps the form from flashing
-             open dropdowns and every icon at once on load. -->
-        <style>[x-cloak] { display: none !important; }</style>
-
-        @yield('extra-head')
+        @livewireStyles
     </head>
-    <body>
-        <div class="h-full flex flex-col font-ubuntu bg-gray-100">
-            <!-- Header -->
-            <div class="flex-shrink bg-purple-800">
-                <div class="w-full mx-auto flex-col h-full">
-                    <div class="flex items-center justify-between pt-6 pb-8 px-6 sm:px-12 md:px-20 lg:px-32">
-                        <div class="text-lg flex-none">
-                            <a href="{{ route('home') }}">
-                                <img src="{{ asset('img/logo.png') }}" width="100">
+    <body class="flex min-h-full flex-col @hasSection('workspace') lg:h-dvh lg:overflow-hidden @endif" x-data="{ menuOpen: false }" x-on:keydown.escape.window="menuOpen = false">
+        <a href="#main" class="btn-primary sr-only focus:not-sr-only focus:fixed focus:top-3 focus:left-3 focus:z-[60]">
+            Skip to content
+        </a>
+
+        <header class="sticky top-0 z-50 border-b border-ink/[0.07] bg-white">
+            <div class="flex h-14 items-center gap-4 px-4 sm:px-6">
+                <a href="{{ route('home') }}" class="flex shrink-0 items-center gap-3" aria-label="Speso USSD Simulator home">
+                    <img src="{{ asset('img/speso-logo.png') }}" alt="Speso" width="104" height="28" class="h-6 w-auto">
+                    <span class="h-5 w-px bg-ink/10" aria-hidden="true"></span>
+                    <span class="text-sm font-medium text-ink">USSD Simulator</span>
+                </a>
+
+                <nav class="ml-auto hidden items-center gap-1 text-sm md:flex" aria-label="Main">
+                    @foreach ($navLinks as [$label, $href, $active])
+                        <a href="{{ $href }}" @if ($active) aria-current="page" @endif
+                            @if (str_starts_with($href, 'https://')) target="_blank" rel="noreferrer" @endif
+                            class="inline-flex items-center gap-1 rounded-full px-3 py-1.5 font-medium transition hover:bg-ink/5 {{ $active ? 'bg-ink/5 text-ink' : 'text-ink-soft' }}">
+                            {{ $label }}
+                            @if (str_starts_with($href, 'https://'))
+                                <x-icon name="send" :size="12" class="text-ink-mute" />
+                                <span class="sr-only">(opens in a new tab)</span>
+                            @endif
+                        </a>
+                    @endforeach
+
+                    <a href="{{ $tryItOut }}" class="ml-2 rounded-full bg-ink px-4 py-1.5 font-medium text-white transition hover:bg-grape">Load example</a>
+                </nav>
+
+                <button type="button" x-on:click="menuOpen = ! menuOpen" x-bind:aria-expanded="menuOpen" aria-controls="mobile-menu"
+                    class="ml-auto flex size-9 items-center justify-center rounded-full text-ink transition hover:bg-ink/5 md:hidden">
+                    <span class="sr-only">Toggle menu</span>
+                    <svg width="18" height="14" viewBox="0 0 18 14" fill="none" aria-hidden="true">
+                        <path d="M1 1h16M1 7h16M1 13h16" stroke="currentColor" stroke-width="2" stroke-linecap="round"/>
+                    </svg>
+                </button>
+            </div>
+
+            <div id="mobile-menu" x-cloak x-show="menuOpen" x-transition.opacity x-on:click.outside="menuOpen = false"
+                class="absolute inset-x-0 top-full border-b border-ink/[0.07] bg-white p-3 shadow-[0_24px_50px_-24px_rgba(28,28,30,0.35)] md:hidden">
+                <ul class="text-sm font-medium">
+                    @foreach ($navLinks as [$label, $href, $active])
+                        <li>
+                            <a href="{{ $href }}" @if (str_starts_with($href, 'https://')) target="_blank" rel="noreferrer" @endif
+                                class="flex items-center justify-between rounded-xl px-3 py-2.5 transition hover:bg-cream {{ $active ? 'text-grape' : 'text-ink' }}">
+                                {{ $label }}
+                                @if (str_starts_with($href, 'https://'))
+                                    <x-icon name="send" :size="14" class="text-ink-mute" />
+                                    <span class="sr-only">(opens in a new tab)</span>
+                                @endif
                             </a>
-                        </div>
-                        
-                        <!-- Desktop Navigation -->
-                        <div class="hidden md:flex space-x-3">
-                            @include('partials.navigation')
-                        </div>
-
-                        <!-- Mobile Hamburger Menu -->
-                        <div class="md:hidden" x-data="{ open: false }">
-                            <!-- Hamburger Button -->
-                            <button @click="open = true" class="text-white p-2 focus:outline-none" aria-label="Open menu">
-                                <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6h16M4 12h16M4 18h16"/>
-                                </svg>
-                            </button>
-
-                            <!-- Mobile Menu Overlay -->
-                            <div x-show="open" 
-                                 x-transition:enter="transition ease-out duration-300"
-                                 x-transition:enter-start="opacity-0"
-                                 x-transition:enter-end="opacity-100"
-                                 x-transition:leave="transition ease-in duration-200"
-                                 x-transition:leave-start="opacity-100"
-                                 x-transition:leave-end="opacity-0"
-                                 @click.away="open = false"
-                                 class="fixed inset-0 bg-purple-900 bg-opacity-95 z-50 flex flex-col"
-                                 style="display: none;">
-                                
-                                <!-- Close Button -->
-                                <div class="flex justify-between items-center px-6 pt-6 pb-4">
-                                    <img src="{{ asset('img/logo.png') }}" width="100">
-                                    <button @click="open = false" class="text-white p-2 focus:outline-none" aria-label="Close menu">
-                                        <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12"/>
-                                        </svg>
-                                    </button>
-                                </div>
-
-                                <!-- Mobile Navigation Links -->
-                                <nav class="flex flex-col space-y-2 px-6 py-8">
-                                    <a href="{{ route('home') }}" class="block py-3 px-4 text-white text-lg font-semibold transition {{ request()->routeIs('home') ? '' : 'hover:bg-purple-800' }}">
-                                        <span class="{{ request()->routeIs('home') ? 'border-b-2 border-white pb-1' : '' }}">Simulator</span>
-                                    </a>
-                                    <a href="{{ route('how-it-works') }}" class="block py-3 px-4 text-white text-lg font-semibold transition {{ request()->routeIs('how-it-works') ? '' : 'hover:bg-purple-800' }}">
-                                        <span class="{{ request()->routeIs('how-it-works') ? 'border-b-2 border-white pb-1' : '' }}">How It Works</span>
-                                    </a>
-                                    <a href="{{ config('app.url') }}?url=https://birthreg.speso.co/ussd&method=post&network=mtn&phone=0544909090&aggregator=nalo&ussd=*920*28#" class="block py-3 px-4 text-white text-lg font-semibold transition hover:bg-purple-800" title="Try it out">
-                                        Try it out
-                                    </a>
-                                    <a href="{{ route('faq') }}" class="block py-3 px-4 text-white text-lg font-semibold transition {{ request()->routeIs('faq') ? '' : 'hover:bg-purple-800' }}">
-                                        <span class="{{ request()->routeIs('faq') ? 'border-b-2 border-white pb-1' : '' }}">FAQ</span>
-                                    </a>
-                                    <a href="https://github.com/spesohq/simulator" target="_blank" class="block py-3 px-4 text-white text-lg font-semibold transition hover:bg-purple-800 inline-flex items-center" aria-label="Open Documentation (GitHub)">
-                                        <span>Documentation</span>
-                                        <svg xmlns="http://www.w3.org/2000/svg" class="w-4 h-4 ml-2" viewBox="0 0 24 24" fill="none" stroke="#ffffff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-                                            <path d="M18 13v6a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"></path>
-                                            <path d="M15 3h6v6"></path>
-                                            <path d="M10 14L21 3"></path>
-                                        </svg>
-                                    </a>
-                                </nav>
-                            </div>
-                        </div>
-                    </div>
-
-                    <!-- Content -->
-                    <div class="flex-1 px-6 sm:px-12 md:px-20 lg:px-32 pt-8 md:pt-12">
-                        @yield('content')
-                    </div>
-                </div>
+                        </li>
+                    @endforeach
+                </ul>
+                <a href="{{ $tryItOut }}" class="btn-primary mt-2 w-full py-2.5">Load example</a>
             </div>
+        </header>
 
-            <!-- Footer -->
-            <div class="flex-none flex items-center justify-between py-8 text-ash-darkest bg-white">
-                <div class="space-x-5 ml-6 sm:ml-12 md:ml-20 lg:ml-32">
-                    <p class="text-black">
-                        &copy; 2025. <a href="https://speso.co" target="_blank" class="text-purple-800 hover:text-purple-900 font-semibold">Speso Technologies Limited</a>
-                    </p>
-                </div>
+        <main id="main" class="flex min-h-0 flex-1 flex-col">
+            @yield('content')
+        </main>
 
-                <div class="mr-6 sm:mr-12">
-                    <span class="text-black">v1.0</span>
-                </div>
+        <footer class="border-t border-ink/[0.07] bg-white">
+            <div class="flex flex-wrap items-center justify-between gap-x-6 gap-y-1 px-4 py-3 text-xs text-ink-mute sm:px-6">
+                <p>Open source under the <a href="https://github.com/spesohq/simulator/blob/main/LICENSE.md" target="_blank" rel="noreferrer" class="hover:text-ink">MIT License</a> · A Digital Public Good for USSD developers</p>
+                <p>&copy; {{ date('Y') }} <a href="https://speso.co" target="_blank" rel="noreferrer" class="hover:text-ink">Speso Technologies Limited</a></p>
             </div>
-        </div>
+        </footer>
 
-        @yield('extra-body')
+        @livewireScripts
     </body>
 </html>
